@@ -45,6 +45,19 @@ pageScripts:
       try { await navigator.clipboard.writeText(kctImpactUrl()); event.currentTarget.innerHTML = '<i class="fa-solid fa-check"></i> Link copied'; setTimeout(function () { event.currentTarget.innerHTML = '<i class="fa-solid fa-link"></i> Copy link'; }, 2200); }
       catch (error) { alert('Copy is unavailable in this browser. Please copy the page URL from the address bar.'); }
     }
+    function kctFestiveUrl() { return window.location.origin + window.location.pathname + '#kct-festive-newsletter'; }
+    async function shareKctFestive(event) {
+      event.preventDefault();
+      const url = kctFestiveUrl();
+      const data = { title: 'KCT Group Festive Newsletter 2026', text: 'Read the Khayelitsha Community Trust Group Festive Newsletter 2026.', url: url };
+      try { if (navigator.share) { await navigator.share(data); return; } await navigator.clipboard.writeText(url); alert('Share link copied. You can paste it into any social platform or WhatsApp.'); }
+      catch (error) { if (error && error.name !== 'AbortError') alert('Use the Copy link button to share this document.'); }
+    }
+    async function copyKctFestiveLink(event) {
+      event.preventDefault();
+      try { await navigator.clipboard.writeText(kctFestiveUrl()); event.currentTarget.innerHTML = '<i class="fa-solid fa-check"></i> Link copied'; setTimeout(function () { event.currentTarget.innerHTML = '<i class="fa-solid fa-link"></i> Copy link'; }, 2200); }
+      catch (error) { alert('Copy is unavailable in this browser. Please copy the page URL from the address bar.'); }
+    }
   </script>
 -->
 
@@ -81,6 +94,23 @@ pageScripts:
         <p class="impact-share-note">The share link points to this public page so the carousel, PDF, and sharing tools stay together.</p>
       </div>
       <div class="impact-pdf-viewer"><iframe src="{{relativePath}}assets/documents/KCT-Social-Impact-2025-2026.pdf" title="KCT Social Impact Report 2025–2026 PDF preview"></iframe></div>
+    </div>
+
+    <div class="impact-pdf" id="kct-festive-newsletter" aria-labelledby="festive-pdf-title" style="scroll-margin-top: 100px;">
+      <div class="impact-pdf-copy">
+        <span class="impact-eyebrow"><i class="fa-solid fa-file-pdf"></i> Festive newsletter</span>
+        <h3 id="festive-pdf-title">KCT Group Festive Newsletter 2026</h3>
+        <p>Read or download the complete newsletter, then share the public KCT Group Festive Newsletter 2026 page with your network on social media or WhatsApp.</p>
+        <div class="impact-actions">
+          <a class="impact-action primary" href="{{relativePath}}assets/documents/KCT-Group-Festive-Newsletter-2026.pdf" download><i class="fa-solid fa-download"></i> Download PDF</a>
+          <a class="impact-action" href="{{relativePath}}assets/documents/KCT-Group-Festive-Newsletter-2026.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Open PDF</a>
+          <a class="impact-action" href="#kct-festive-newsletter" onclick="shareKctFestive(event)"><i class="fa-solid fa-share-nodes"></i> Share</a>
+          <button class="impact-action" type="button" onclick="copyKctFestiveLink(event)"><i class="fa-solid fa-link"></i> Copy link</button>
+          <a class="impact-action" href="https://wa.me/?text=KCT%20Group%20Festive%20Newsletter%202026%20-%20https%3A%2F%2Fkctrust.org.za%2Fmedia%2F%23kct-festive-newsletter" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+        <p class="impact-share-note">The share link points to this public page so the newsletter PDF and sharing tools stay together.</p>
+      </div>
+      <div class="impact-pdf-viewer"><iframe src="{{relativePath}}assets/documents/KCT-Group-Festive-Newsletter-2026.pdf" title="KCT Group Festive Newsletter 2026 PDF preview"></iframe></div>
     </div>
   </div>
 </section>
